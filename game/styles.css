@@ -1,0 +1,144 @@
+/* Nara's Word Lantern — all presentation. Warm lighthouse palette: deep sea blue,
+   lantern amber, parchment. Layout is a fixed 1280x720 stage so screenshots are
+   identical on any desktop window. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #0d1b2e; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #f4ead2; display: flex; justify-content: center;
+}
+#app { width: 1280px; height: 720px; position: relative; overflow: hidden;
+  background: linear-gradient(180deg, #12263f 0%, #0d1b2e 55%, #1a2f1e 100%); }
+#app::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(420px 300px at 50% 8%, rgba(255, 196, 66, .28), transparent 70%); }
+
+#hud { display: flex; gap: 14px; padding: 14px 28px 0; position: relative; z-index: 1; }
+.hud-block { flex: 1; background: rgba(8, 20, 36, .72); border: 2px solid #3a5a7a;
+  border-radius: 12px; padding: 8px 12px; text-align: center; }
+.hud-label { display: block; font-size: 12px; letter-spacing: 2px; color: #9db8d2; font-weight: 700; }
+.hud-value { display: block; font-size: 26px; font-weight: 800; color: #ffd166; }
+
+.screen { position: relative; z-index: 1; padding: 6px 48px 20px; text-align: center; }
+.hidden { display: none !important; }
+.eyebrow { font-size: 14px; letter-spacing: 3px; color: #9db8d2; font-weight: 700; margin: 8px 0 2px; }
+h1 { font-size: 58px; line-height: .95; margin: 4px 0 8px; color: #ffd166;
+  text-shadow: 0 0 26px rgba(255, 196, 66, .55); letter-spacing: 1px; }
+.tagline { font-size: 19px; color: #e8ddc0; margin: 4px auto 14px; max-width: 820px; }
+
+.howto { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 980px; margin: 0 auto; }
+.howto-card { background: rgba(8, 20, 36, .72); border: 2px solid #3a5a7a; border-radius: 14px;
+  padding: 10px 16px; text-align: left; }
+.howto-card h2 { font-size: 17px; margin: 0 0 4px; color: #ffd166; letter-spacing: 1px; }
+.howto-card p { font-size: 16px; margin: 0; line-height: 1.35; color: #e8ddc0; }
+.controls { font-size: 15px; color: #cfe0ef; margin: 14px auto 2px; max-width: 980px; line-height: 1.45; }
+.goal { font-size: 16px; color: #ffd166; margin: 6px 0 12px; }
+.big-btn { font: inherit; font-size: 21px; font-weight: 800; letter-spacing: 1px; cursor: pointer;
+  color: #1a1206; background: #ffd166; border: none; border-radius: 14px; padding: 14px 30px;
+  box-shadow: 0 4px 0 #b98a1d, 0 0 24px rgba(255, 209, 102, .45); }
+.big-btn:hover { background: #ffe08a; }
+
+.clue-count { font-size: 15px; letter-spacing: 2px; color: #9db8d2; font-weight: 700; margin: 2px 0; }
+.clue { font-size: 30px; font-weight: 700; color: #fff6dd; margin: 6px 0 4px; line-height: 1.2; }
+.echo-hint { font-size: 17px; color: #7ee0c3; font-weight: 700; margin: 2px 0 10px; }
+.slots { display: flex; justify-content: center; gap: 8px; margin: 6px 0 8px; min-height: 64px; }
+.slot { width: 52px; height: 60px; border: 3px solid #3a5a7a; border-radius: 10px;
+  background: rgba(8, 20, 36, .8); font-size: 34px; font-weight: 800; line-height: 56px;
+  color: #ffd166; text-transform: uppercase; }
+.slot.filled { border-color: #ffd166; }
+.slot.revealed { border-color: #7ee0c3; color: #7ee0c3; }
+.slot.wrong { border-color: #e5534b; color: #ff8a80; animation: shake .3s; }
+@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.feedback { font-size: 19px; font-weight: 700; min-height: 28px; margin: 2px 0 8px; color: #e8ddc0; }
+.feedback.good { color: #7ee0c3; }
+.feedback.bad { color: #ff8a80; }
+.tiles { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; max-width: 900px; margin: 0 auto 10px; }
+.tile { width: 46px; height: 46px; font: inherit; font-size: 21px; font-weight: 800; cursor: pointer;
+  color: #f4ead2; background: #24405e; border: 2px solid #3a5a7a; border-radius: 9px; }
+.tile:hover { background: #31567c; border-color: #ffd166; }
+.tile:disabled { opacity: .35; cursor: default; }
+.play-actions { display: flex; justify-content: center; gap: 10px; }
+.action-btn { font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; color: #f4ead2;
+  background: #24405e; border: 2px solid #3a5a7a; border-radius: 10px; padding: 9px 16px; }
+.action-btn:hover { border-color: #ffd166; }
+.chain-trail { font-size: 17px; font-weight: 700; color: #7ee0c3; margin: 10px 0 2px; }
+.solved-list { font-size: 15px; color: #9db8d2; margin: 2px 0; }
+
+.end-stats { display: flex; gap: 12px; justify-content: center; margin: 16px 0; }
+.end-stat { background: rgba(8, 20, 36, .72); border: 2px solid #3a5a7a; border-radius: 14px;
+  padding: 14px 22px; min-width: 150px; }
+.end-stat .hud-label { font-size: 13px; }
+.end-stat .hud-value { font-size: 32px; }
+.end-rank { font-size: 26px; font-weight: 800; color: #ffd166; margin: 8px 0 16px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- Polish pass, 6 Dec 2026: starry night, lantern glow, lighthouse ---- */
+
+/* Starfield: one tiled layer of tiny dots, gently twinkling over the sea. */
+#app::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 24px 36px, rgba(255,255,255,.9), transparent 60%),
+    radial-gradient(1px 1px at 90px 120px, rgba(255,255,255,.7), transparent 60%),
+    radial-gradient(1.5px 1.5px at 170px 60px, rgba(255,255,255,.8), transparent 60%),
+    radial-gradient(1px 1px at 220px 150px, rgba(255,255,255,.6), transparent 60%),
+    radial-gradient(2px 2px at 130px 30px, rgba(255,209,102,.9), transparent 60%),
+    radial-gradient(1px 1px at 60px 170px, rgba(255,255,255,.7), transparent 60%);
+  background-size: 260px 190px;
+  animation: twinkle 4s ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity: .35; } to { opacity: .9; } }
+
+/* The lantern glow breathes like a flame. */
+#app::before { animation: glowFlicker 3.4s ease-in-out infinite alternate; }
+@keyframes glowFlicker { from { opacity: .75; } to { opacity: 1; } }
+
+/* Storybook display type for the big headings. */
+h1 { font-family: Georgia, 'Palatino Linotype', 'Times New Roman', serif;
+  animation: titleGlow 3.4s ease-in-out infinite alternate; }
+@keyframes titleGlow {
+  from { text-shadow: 0 0 22px rgba(255,196,66,.45); }
+  to { text-shadow: 0 0 34px rgba(255,196,66,.75); } }
+.tagline { font-family: Georgia, 'Palatino Linotype', serif; font-style: italic; }
+
+/* Title hero: lighthouse emblem beside the story intro. */
+.title-hero { display: flex; gap: 20px; align-items: center; justify-content: center;
+  max-width: 980px; margin: 2px auto 12px; }
+.emblem { flex: none; width: 104px; height: 84px; filter: drop-shadow(0 0 12px rgba(255,209,102,.35)); }
+.intro { text-align: left; font-size: 18px; line-height: 1.45; color: #f4ead2;
+  font-family: Georgia, 'Palatino Linotype', serif; font-style: italic; margin: 0; max-width: 640px; }
+.intro b { color: #ffd166; font-style: normal; }
+.emblem .beam { transform-box: view-box; transform-origin: 62px 19px;
+  animation: sweep 5s ease-in-out infinite alternate; }
+@keyframes sweep { from { transform: rotate(-13deg); } to { transform: rotate(13deg); } }
+.emblem .flame { transform-box: fill-box; transform-origin: center;
+  animation: flameFlicker .9s ease-in-out infinite alternate; }
+@keyframes flameFlicker { from { opacity: .8; transform: scaleY(.92); } to { opacity: 1; transform: scaleY(1.05); } }
+.emblem .star { animation: starTwinkle 2.6s ease-in-out infinite alternate; }
+@keyframes starTwinkle { from { opacity: .3; } to { opacity: 1; } }
+
+/* Tiles pop when pressed; the slots celebrate a solve with a soft glow. */
+.tile { transition: transform .12s ease, background .12s ease, border-color .12s ease; }
+.tile:active { transform: scale(.86); }
+.slots.solved { animation: solveGlow .7s ease-out; }
+@keyframes solveGlow {
+  0% { filter: drop-shadow(0 0 0 rgba(126,224,195,0)); }
+  35% { filter: drop-shadow(0 0 18px rgba(126,224,195,.9)); }
+  100% { filter: drop-shadow(0 0 0 rgba(126,224,195,0)); } }
+
+/* Round-change flourish on the chapter line. */
+#round-name.round-flash { animation: roundIn .7s ease-out; }
+@keyframes roundIn {
+  0% { opacity: 0; transform: translateY(-10px); letter-spacing: 6px; }
+  100% { opacity: 1; transform: translateY(0); letter-spacing: 3px; } }
+
+/* End screen: the lantern is relit. */
+.emblem-end { width: 128px; height: 104px; margin: 2px auto 0;
+  filter: drop-shadow(0 0 18px rgba(255,209,102,.55)); }
+#screen-end:not(.hidden) .emblem-end { animation: relitIn 1s ease-out; }
+@keyframes relitIn { from { opacity: 0; transform: translateY(12px) scale(.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
+#screen-end:not(.hidden) .end-stats { animation: endIn .8s ease-out; }
+@keyframes endIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.sparkles { position: relative; height: 0; }
+.sparkles span { position: absolute; color: #ffd166; font-size: 20px;
+  animation: starTwinkle 2s ease-in-out infinite alternate; }
+.sparkles span:nth-child(1) { left: 18%; top: 8px; }
+.sparkles span:nth-child(2) { left: 76%; top: -6px; animation-delay: .7s; font-size: 15px; }
+.sparkles span:nth-child(3) { left: 66%; top: 22px; animation-delay: 1.3s; font-size: 24px; }

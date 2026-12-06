@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nara's Word Lantern — Echo Chain, Inkwell Hints &amp; Lantern Streaks</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="hud-block"><span class="hud-label">SCORE</span><span id="hud-score" class="hud-value">0</span></div>
+    <div class="hud-block"><span class="hud-label">LANTERN STREAK</span><span id="hud-streak" class="hud-value">🔥 ×1.0</span></div>
+    <div class="hud-block"><span class="hud-label">INKWELL</span><span id="hud-ink" class="hud-value">🖋 30</span></div>
+    <div class="hud-block"><span class="hud-label">TIME</span><span id="hud-time" class="hud-value">2:00</span></div>
+    <div class="hud-block"><span class="hud-label">ROUND</span><span id="hud-round" class="hud-value">1 / 3</span></div>
+  </header>
+
+  <!-- Title / how-to-play screen: the cover shot. -->
+  <section id="screen-title" class="screen">
+    <p class="eyebrow">A WORD GAME BY THE SEA · STARRING NARA, KEEPER OF THE LEXICON LIGHTHOUSE</p>
+    <h1>NARA'S<br>WORD LANTERN</h1>
+    <div class="title-hero">
+      <svg class="emblem" viewBox="0 0 120 96" aria-hidden="true">
+        <defs>
+          <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#ffd166" stop-opacity=".85"/>
+            <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <circle class="star" cx="18" cy="14" r="1.6" fill="#fff"/>
+        <circle class="star" cx="104" cy="10" r="1.4" fill="#fff" style="animation-delay:.8s"/>
+        <circle class="star" cx="96" cy="26" r="1" fill="#fff" style="animation-delay:1.4s"/>
+        <path class="beam" d="M62 19 L118 6 L118 34 Z" fill="url(#beamGrad)"/>
+        <path d="M52 92 L56 30 L68 30 L72 92 Z" fill="#f4ead2"/>
+        <path d="M54.5 62 L69.5 62 L70.5 74 L53.5 74 Z" fill="#e5534b"/>
+        <path d="M53 42 L71 42 L70 52 L54 52 Z" fill="#e5534b"/>
+        <rect x="54" y="24" width="16" height="7" rx="2" fill="#24405e"/>
+        <rect class="flame" x="56" y="13" width="12" height="11" rx="2" fill="#ffd166"/>
+        <path d="M54 13 L70 13 L66 7 L58 7 Z" fill="#24405e"/>
+        <path d="M8 92 Q30 86 52 92 T96 92 T120 92 L120 96 L8 96 Z" fill="#1a3a4d"/>
+      </svg>
+      <p class="intro">Every night, the words that light the <b>Lexicon Lighthouse</b> shine across the bay. Tonight, one by one, they are going dark — and only <b>Nara</b>, keeper of the lighthouse, can relight them all before dawn. One riddle, one word at a time.</p>
+    </div>
+    <div class="howto">
+      <div class="howto-card">
+        <h2>1 · READ THE RIDDLE</h2>
+        <p>Each clue hides one word. Type it and press <b>Enter</b>.</p>
+      </div>
+      <div class="howto-card">
+        <h2>2 · ECHO CHAIN</h2>
+        <p>The <b>last letter</b> of every answer is the <b>first letter</b> of the next word. Chain them for +25 Echo bonus each.</p>
+      </div>
+      <div class="howto-card">
+        <h2>3 · INKWELL HINTS</h2>
+        <p>Stuck? Spend <b>15 ink</b> to reveal a letter, or <b>25 ink</b> to swap the clue. Ink is earned by solving words.</p>
+      </div>
+      <div class="howto-card">
+        <h2>4 · LANTERN STREAK</h2>
+        <p>Correct answers in a row feed the flame: your score multiplier grows <b>×1.0 → ×2.0</b>. One miss cools it down.</p>
+      </div>
+    </div>
+    <p class="controls">CONTROLS — Type letters on your keyboard · <b>Enter</b> submit · <b>Backspace</b> delete · <b>H</b> hint (15 ink) · <b>S</b> swap clue (25 ink) · or click the letter tiles · <b>Space</b> start · <b>P</b> pause</p>
+    <p class="goal">GOAL — Finish all 3 rounds (15 riddles) before the lantern timer runs out. Best rank: <b>Wordkeeper Supreme</b>.</p>
+    <button id="btn-start" class="big-btn">LIGHT THE LANTERN — PRESS SPACE</button>
+  </section>
+
+  <!-- Play screen. -->
+  <section id="screen-play" class="screen hidden">
+    <p id="round-name" class="eyebrow">CHAPTER I · THE DIMMING</p>
+    <p id="clue-count" class="clue-count">RIDDLE 1 OF 5</p>
+    <p id="clue-text" class="clue">A glass light that guides ships home.</p>
+    <p id="echo-hint" class="echo-hint">ECHO CHAIN: this word may start with any letter — it opens the chain.</p>
+    <div id="answer-slots" class="slots" aria-label="Your answer"></div>
+    <p id="feedback" class="feedback">Type the word that fits the riddle…</p>
+    <div id="letter-tiles" class="tiles" aria-label="Letter tiles"></div>
+    <div class="play-actions">
+      <button id="btn-submit" class="action-btn">SUBMIT ⏎</button>
+      <button id="btn-hint" class="action-btn">🖋 HINT — 15 INK (H)</button>
+      <button id="btn-swap" class="action-btn">⇄ SWAP CLUE — 25 INK (S)</button>
+      <button id="btn-clear" class="action-btn">⌫ CLEAR</button>
+    </div>
+    <p id="chain-trail" class="chain-trail">CHAIN SO FAR: —</p>
+    <p id="solved-list" class="solved-list"></p>
+  </section>
+
+  <!-- Round-complete / expedition-complete screen. -->
+  <section id="screen-end" class="screen hidden">
+    <p class="eyebrow">THE LIGHTHOUSE SHINES AGAIN</p>
+    <div class="sparkles" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span></div>
+    <svg class="emblem emblem-end" viewBox="0 0 120 96" aria-hidden="true">
+      <defs>
+        <linearGradient id="beamGradEnd" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#ffd166" stop-opacity=".95"/>
+          <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <circle class="star" cx="18" cy="14" r="1.6" fill="#fff"/>
+      <circle class="star" cx="104" cy="10" r="1.4" fill="#fff" style="animation-delay:.8s"/>
+      <circle class="star" cx="96" cy="26" r="1" fill="#fff" style="animation-delay:1.4s"/>
+      <path class="beam" d="M62 19 L118 6 L118 34 Z" fill="url(#beamGradEnd)"/>
+      <path d="M52 92 L56 30 L68 30 L72 92 Z" fill="#f4ead2"/>
+      <path d="M54.5 62 L69.5 62 L70.5 74 L53.5 74 Z" fill="#e5534b"/>
+      <path d="M53 42 L71 42 L70 52 L54 52 Z" fill="#e5534b"/>
+      <rect x="54" y="24" width="16" height="7" rx="2" fill="#24405e"/>
+      <rect class="flame" x="56" y="13" width="12" height="11" rx="2" fill="#ffd166"/>
+      <path d="M54 13 L70 13 L66 7 L58 7 Z" fill="#24405e"/>
+      <path d="M8 92 Q30 86 52 92 T96 92 T120 92 L120 96 L8 96 Z" fill="#1a3a4d"/>
+    </svg>
+    <h1 id="end-title">EXPEDITION COMPLETE!</h1>
+    <p id="end-story" class="tagline">Nara hangs the last lantern word in the tower window. As dawn breaks over the sea, every ship turns toward the lighthouse — the Lexicon shines again, and Nara's name is written in light.</p>
+    <div id="end-stats" class="end-stats"></div>
+    <p id="end-rank" class="end-rank">RANK: WORDKEEPER SUPREME</p>
+    <p id="end-chain" class="chain-trail"></p>
+    <button id="btn-again" class="big-btn">PLAY AGAIN — PRESS SPACE</button>
+  </section>
+
+  <p id="status" role="status" aria-live="polite" class="sr-only"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
